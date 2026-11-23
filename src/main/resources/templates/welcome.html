@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">默认标题</title>
+</head>
+<body style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+    <h1 th:text="${title}">默认标题</h1>
+    
+    <hr style="width: 50%;">
+    
+    <!-- 使用 th:each 循环遍历 articles 列表 -->
+    <div th:each="article : ${articles}" style="border: 1px solid #ccc; margin: 20px auto; padding: 10px; width: 50%;">
+        <h2 th:text="${article.title}">文章标题</h2>
+        <p th:text="${article.content}">文章内容...</p>
+    </div>
+</body>
+</html>
