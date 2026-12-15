@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New Category</title>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: nav}"></div>
+    <div style="padding: 20px; max-width: 600px; margin: 0 auto;">
+        <h1>Create New Category</h1>
+        <form action="/admin/category/save" method="post">
+            <div style="margin-bottom: 10px;">
+                <label>Category Name:</label><br>
+                <input type="text" name="name" required style="width: 100%; padding: 8px;">
+            </div>
+            <button type="submit" style="padding: 10px 20px; background: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer;">Save Category</button>
+            <a href="/admin" style="margin-left: 10px;">Cancel</a>
+        </form>
+    </div>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

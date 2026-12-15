@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="nav" class="navbar">
+    <!-- 引入外部 CSS（放在 fragment 内确保所有页面自动加载） -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <div class="nav-brand">
+        <img th:src="@{/images/logo.svg}" alt="Wiki Logo" class="logo-img">
+        <a th:href="@{/}" class="brand-text">My Wiki</a>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/categories}">Categories</a>
+        <a th:href="@{/admin}">Admin</a>
+        <a th:if="${session.loggedInUser != null}" th:href="@{/logout}" class="logout-link">Logout</a>
+        <a th:if="${session.loggedInUser == null}" th:href="@{/login}" class="login-link">Login</a>
+    </div>
+</nav>
+</body>
+</html>

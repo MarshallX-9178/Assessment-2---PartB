@@ -3,18 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <title>Wiki Home</title>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 50px; }
-        .header { display: flex; justify-content: space-between; align-items: center; }
-        .logout-btn { background-color: #f44336; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; }
-    </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Welcome to the Wiki System, <span th:text="${username}">Admin</span>!</h1>
-        <a href="/logout" class="logout-btn">Logout</a>
+    <!-- 引入导航栏 -->
+    <div th:replace="~{fragments/header :: nav}"></div>
+    
+    <div style="padding: 20px; max-width: 800px; margin: 0 auto;">
+        <h1>Recent Articles</h1>
+        
+        <!-- 循环遍历文章 -->
+        <div th:each="article : ${articles}" style="border-bottom: 1px solid #ccc; padding: 15px 0;">
+            <h2 th:text="${article.title}">Title</h2>
+            
+            <!-- 安全截取字符串：如果长度大于100就截取，否则显示全部 -->
+            <p th:text="${#strings.length(article.content) > 100 ? #strings.substring(article.content, 0, 100) + '...' : article.content}">Preview...</p>
+            
+            <!-- 阅读更多链接 -->
+            <a th:href="@{/article/{id}(id=${article.id})}" style="color: blue; text-decoration: none;">Read more &gt;&gt;</a>
+        </div>
     </div>
-    <hr>
-    <p>Authentication successful. This is the protected admin area.</p>
+
+    <!-- 引入页脚 -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 </html>

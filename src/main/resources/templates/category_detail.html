@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${category.name}">Category Details</title>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: nav}"></div>
+    <div style="padding: 20px; max-width: 800px; margin: 0 auto;">
+        <h1>Category: <span th:text="${category.name}">Name</span></h1>
+        <div th:each="article : ${articles}" style="border-bottom: 1px solid #ccc; padding: 15px 0;">
+            <h3 th:text="${article.title}">Title</h3>
+            <a th:href="@{/article/{id}(id=${article.id})}" style="color: blue;">Read more &gt;&gt;</a>
+        </div>
+    </div>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
